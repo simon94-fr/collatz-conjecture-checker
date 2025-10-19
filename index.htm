@@ -1,0 +1,35 @@
+<html>
+<head>
+    <title>Collatz conjecture checker</title>
+</head>
+<body>
+    <input type="number" id="num" placeholder="enter the number you want to test for the collatz conjecture">
+    <button onclick="check()">hi</button>
+    <p id="output"></p>
+    <script>
+        let pattern
+        function collatz(x){
+            let internal
+            if(x === 1){
+                document.getElementById("output").innerHTML=
+                    pattern[0] + " reaches 1 after " + (pattern.length - 1) + " steps. " +
+                    pattern.map(num => num).join(" &rarr; ")
+            } else {
+                if(x % 2 === 1){
+                    internal = (3 * x) + 1
+                } else {
+                    internal = x / 2
+                }
+                pattern.push(internal)
+                collatz(internal)
+            }
+        }
+        function check(){
+            pattern = []
+            let n = parseFloat(document.getElementById("num").value)
+            pattern.push(n)
+            collatz(n)
+        }
+    </script>
+</body>
+</html>
